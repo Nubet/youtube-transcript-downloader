@@ -22,6 +22,7 @@ export function batchSettingsSummary(batch: DownloadBatch) {
 const ERRORS: Record<string, string> = {
   unavailable: 'Video unavailable', 'track-unavailable': 'No caption track available', 'empty-transcript': 'YouTube returned empty captions. Retry.',
   'age-restricted': 'Video is age-restricted',
+  'login-required': 'YouTube sign-in required',
   timeout: 'YouTube timed out', network: 'YouTube request failed', 'invalid-transcript': 'Invalid caption response',
   connection: 'Open or refresh a YouTube tab and retry',
   'download-interrupted': 'File download interrupted', 'download-failed': 'File download rejected',

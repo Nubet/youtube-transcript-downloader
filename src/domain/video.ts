@@ -32,6 +32,7 @@ export type VideoErrorCode =
   | 'timeout'
   | 'page-data'
   | 'unavailable'
+  | 'login-required'
   | 'age-restricted'
   | 'video-changed'
   | 'connection'

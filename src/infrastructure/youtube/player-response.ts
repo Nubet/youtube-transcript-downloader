@@ -28,6 +28,7 @@ export function parsePlayerResponse(data: unknown, expectedVideoId: string): Pla
       (typeof reason === 'string' && /\b(?:(?:confirm|verify) your age|age[- ]restricted)\b/iu.test(reason))) {
       throw new VideoInspectionError('age-restricted')
     }
+    if (status === 'LOGIN_REQUIRED') throw new VideoInspectionError('login-required')
     throw new VideoInspectionError('unavailable')
   }
 

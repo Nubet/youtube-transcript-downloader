@@ -13,7 +13,6 @@ const CLIENTS = [
 
 export async function loadMobileCaptions(videoId: string, selected: CaptionTrack, signal: AbortSignal): Promise<TranscriptCue[] | null> {
   const identity = (track: CaptionTrack) => track.id.replace(/:\d+$/u, '')
-  let ageRestriction: VideoInspectionError | undefined
   for (const client of CLIENTS) {
     try {
       const body = await fetchYouTubeText('https://www.youtube.com/youtubei/v1/player?prettyPrint=false', signal, {
@@ -31,9 +30,7 @@ export async function loadMobileCaptions(videoId: string, selected: CaptionTrack
       if (!(error instanceof VideoInspectionError) || signal.aborted ||
         ['cancelled', 'video-changed', 'timeout'].includes(error.code)) throw error
       if (error.code === 'network' && ![400, 401, 403, 404, 410].includes(error.httpStatus ?? 0)) throw error
-      if (error.code === 'age-restricted') ageRestriction = error
     }
   }
-  if (ageRestriction) throw ageRestriction
   return null
 }

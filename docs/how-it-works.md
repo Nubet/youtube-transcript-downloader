@@ -44,6 +44,8 @@ The adapter checks that the track URL points to `www.youtube.com/api/timedtext` 
 
 Track discovery and caption delivery are separate: a language can appear in the list even when YouTube does not return its text. A video with no discoverable tracks does not enter the track-download pipeline.
 
+A sign-in or age gate reported by the watch page is shown as an access error. An empty caption response or a gate reported only by a mobile client does not establish that the video is blocked in the user's tab.
+
 ### 3. Read the native panel if requested
 
 **Use YouTube transcript** is a manual fallback when no tracks are listed, track loading fails, or track discovery fails but the extension can identify the open video from the tab. The [panel reader](../src/infrastructure/youtube/panel/panel-source.ts) opens or reuses YouTube's transcript panel and scrolls through it to collect the rendered rows. It stops rather than returning a partial result if it detects an active search filter or a gap while scrolling.
