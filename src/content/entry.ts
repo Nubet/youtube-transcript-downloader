@@ -1,5 +1,5 @@
-import {VideoInspectionError} from '../domain/video.ts'
-import {getVideoId} from '../infrastructure/youtube/video-context.ts'
+import {isCaptionDiscoveryError, VideoInspectionError} from '../domain/video.ts'
+import {getVideoId, readActiveVideo} from '../infrastructure/youtube/video-context.ts'
 import {createYouTubeSource} from '../infrastructure/youtube/video-source.ts'
 import {
   isVideoInspectRequest,
@@ -31,11 +31,21 @@ export default function initial() {
   const source = createYouTubeSource()
   const playlistTranscripts = createPlaylistTranscriptHandler()
   const readVideoId = () => getVideoId(location.href)
-  const session = createVideoSession(readVideoId, source.inspect)
+  const session = createVideoSession(readVideoId, async (videoId, signal) => {
+    try { return await source.inspect(videoId, signal) }
+    catch (error) {
+      if (signal.aborted || !(error instanceof VideoInspectionError) || !isCaptionDiscoveryError(error.code)) throw error
+      const video = readActiveVideo(videoId)
+      if (!video) throw error
+      return {video, tracks: [], discoveryError: error.code}
+    }
+  })
   const transcripts = createTranscriptSession(readVideoId, async (videoId, trackId, signal) => {
     if (trackId !== null) return source.load(videoId, trackId, signal)
-    const inspection = await session.inspect(videoId)
-    return loadPanelTranscript(inspection.video, signal)
+    if (!session.isCurrent(videoId)) throw new VideoInspectionError('video-changed')
+    const video = session.getCachedVideo(videoId) ?? readActiveVideo(videoId)
+    if (!video) throw new VideoInspectionError('panel-unavailable')
+    return loadPanelTranscript(video, signal)
   })
 
   const whileActive = (action: () => void) => {

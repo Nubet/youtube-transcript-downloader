@@ -125,9 +125,11 @@ export function mountTranscriptButton(dependencies: Dependencies) {
         : 'Couldn’t load captions. Retry or use the YouTube transcript.'
       retry.hidden = false
       fallback.hidden = state.status !== 'ready' || (selection?.status === 'error' && selection.trackId === null)
-    } else if (state.status === 'ready' && state.inspection.tracks.length === 0) {
-      status.textContent = 'No caption tracks listed for this video.'
-      fallback.hidden = selection?.status === 'loading' || selection?.status === 'ready'
+    } else if (state.status === 'ready' && state.inspection.tracks.length === 0 && selection?.status === 'none') {
+      status.textContent = state.inspection.discoveryError
+        ? 'Couldn’t check caption tracks. You can try the YouTube transcript.'
+        : 'No caption tracks listed for this video.'
+      fallback.hidden = false
     }
     if (selection?.status === 'ready' && selection.exportState.status !== 'idle') {
       const action = selection.exportState

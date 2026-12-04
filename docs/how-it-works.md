@@ -16,6 +16,7 @@ YouTube Transcript Downloader exports captions that YouTube already provides, in
 flowchart TD
     A[Popup or page button] --> B[Content script: inspect watch page]
     B --> C[Select a caption track]
+    B -->|No tracks found or track discovery failed| F
     C --> D[Fetch and parse timedtext]
     D -->|Captions loaded| E[Normalize caption segments]
     D -->|Track load fails| F[Offer Use YouTube transcript]
@@ -45,7 +46,7 @@ Track discovery and caption delivery are separate: a language can appear in the 
 
 ### 3. Read the native panel if requested
 
-**Use YouTube transcript** is a manual fallback after a track-load error. The [panel reader](../src/infrastructure/youtube/panel/panel-source.ts) opens or reuses YouTube's transcript panel and scrolls through it to collect the rendered rows. It stops rather than returning a partial result if it detects an active search filter or a gap while scrolling.
+**Use YouTube transcript** is a manual fallback when no tracks are listed, track loading fails, or track discovery fails but the extension can identify the open video from the tab. The [panel reader](../src/infrastructure/youtube/panel/panel-source.ts) opens or reuses YouTube's transcript panel and scrolls through it to collect the rendered rows. It stops rather than returning a partial result if it detects an active search filter or a gap while scrolling.
 
 The panel provides start times only. Each segment ends at the next distinct start time; the last ends at the video duration, or five seconds after it starts if the duration is unknown. The result is marked **estimated** and has no verified language.
 

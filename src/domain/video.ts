@@ -18,6 +18,13 @@ export type CaptionTrack = {
 export type VideoInspection = {
   readonly video: VideoContext
   readonly tracks: readonly CaptionTrack[]
+  readonly discoveryError?: CaptionDiscoveryError
+}
+
+export type CaptionDiscoveryError = 'network' | 'timeout' | 'page-data'
+
+export function isCaptionDiscoveryError(code: unknown): code is CaptionDiscoveryError {
+  return code === 'network' || code === 'timeout' || code === 'page-data'
 }
 
 export type VideoErrorCode =

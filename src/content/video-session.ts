@@ -56,6 +56,9 @@ export function createVideoSession(readVideoId: () => string | null, source: Vid
 
   return {
     isCurrent,
+    getCachedVideo(videoId: string) {
+      return isCurrent(videoId) && cached?.video.videoId === videoId ? cached.video : null
+    },
     refresh: invalidate,
     inspect,
     navigationStarted() {

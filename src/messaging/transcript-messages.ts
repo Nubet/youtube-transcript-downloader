@@ -1,4 +1,4 @@
-import {isVideoId, type VideoErrorCode, type VideoInspection} from '../domain/video.ts'
+import {isCaptionDiscoveryError, isVideoId, type VideoErrorCode, type VideoInspection} from '../domain/video.ts'
 import {isRecord} from '../shared/is-record.ts'
 import type {Transcript} from '../domain/transcript.ts'
 
@@ -103,6 +103,7 @@ export function isVideoInspectResponse(value: unknown): value is VideoInspectRes
   if (!isRecord(inspection) || !isRecord(inspection.video) || !Array.isArray(inspection.tracks)) return false
   const {video, tracks} = inspection
   return video.videoId === value.videoId && typeof video.title === 'string' && video.title.trim().length > 0 &&
+    (inspection.discoveryError === undefined || (tracks.length === 0 && isCaptionDiscoveryError(inspection.discoveryError))) &&
     (video.durationMs === null || (typeof video.durationMs === 'number' &&
       Number.isSafeInteger(video.durationMs) && video.durationMs > 0)) &&
     tracks.every((track: unknown) => isRecord(track) &&

@@ -40,7 +40,9 @@ export default function VideoDetails({state}: {state: PopupState}) {
   return (
     <>
       <h2 className="video-title" title={inspection.video.title}>{inspection.video.title}</h2>
-      {inspection.tracks.length === 0 && (
+      {inspection.discoveryError ? (
+        <p className="empty-state" role="status">Couldn’t check caption tracks. You can try the YouTube transcript.</p>
+      ) : inspection.tracks.length === 0 && (
         <p className="empty-state" role="status">No caption tracks listed for this video.</p>
       )}
     </>
