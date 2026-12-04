@@ -7,6 +7,7 @@ const ERROR_MESSAGES = {
   timeout: 'YouTube took too long to respond.',
   'page-data': 'Couldn’t read caption details. Refresh to retry.',
   unavailable: 'Video unavailable. Check access in the YouTube tab.',
+  'age-restricted': 'Couldn’t download the transcript because this video is age-restricted. Check access in the YouTube tab.',
   'video-changed': 'Video changed. Refresh to load the current one.',
   connection: 'Couldn’t reach the YouTube tab. Reload the page.',
   'empty-transcript': 'Direct captions unavailable. Try the YouTube transcript.',

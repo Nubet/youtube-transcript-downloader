@@ -117,9 +117,12 @@ export function mountTranscriptButton(dependencies: Dependencies) {
     status.textContent = state.status === 'loading' ? 'Loading video…'
       : selection?.status === 'loading' ? 'Loading transcript…'
       : file?.timing === 'estimated' ? 'YouTube panel · language unspecified · estimated timing.' : ''
-    if (state.status === 'error' || selection?.status === 'error') {
+    const error = state.status === 'error' ? state : selection?.status === 'error' ? selection : null
+    if (error) {
       errorMessage.hidden = false
-      errorMessage.textContent = 'Couldn’t load captions. Retry or use the YouTube transcript.'
+      errorMessage.textContent = error.code === 'age-restricted'
+        ? 'Couldn’t download the transcript because this video is age-restricted.'
+        : 'Couldn’t load captions. Retry or use the YouTube transcript.'
       retry.hidden = false
       fallback.hidden = state.status !== 'ready' || (selection?.status === 'error' && selection.trackId === null)
     } else if (state.status === 'ready' && state.inspection.tracks.length === 0) {
@@ -137,7 +140,7 @@ export function mountTranscriptButton(dependencies: Dependencies) {
         }
       }
     }
-    if (preferenceState.status === 'read-error' || preferenceState.status === 'write-error') {
+    if (error?.code !== 'age-restricted' && (preferenceState.status === 'read-error' || preferenceState.status === 'write-error')) {
       errorMessage.hidden = false
       errorMessage.textContent = 'Preferences unavailable. Reopen the panel to retry.'
     }

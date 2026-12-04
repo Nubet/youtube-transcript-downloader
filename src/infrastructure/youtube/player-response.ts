@@ -20,9 +20,16 @@ export function parsePlayerResponse(data: unknown, expectedVideoId: string): Pla
     throw new VideoInspectionError('page-data')
   }
 
-  const status = data.playabilityStatus.status
+  const {status, reason, desktopLegacyAgeGateReason} = data.playabilityStatus
   if (typeof status !== 'string') throw new VideoInspectionError('page-data')
-  if (status !== 'OK') throw new VideoInspectionError('unavailable')
+  if (status !== 'OK') {
+    if (status === 'AGE_CHECK_REQUIRED' || status === 'AGE_VERIFICATION_REQUIRED' ||
+      desktopLegacyAgeGateReason === 1 ||
+      (typeof reason === 'string' && /\b(?:(?:confirm|verify) your age|age[- ]restricted)\b/iu.test(reason))) {
+      throw new VideoInspectionError('age-restricted')
+    }
+    throw new VideoInspectionError('unavailable')
+  }
 
   const details = data.videoDetails
   if (!isRecord(details) || !isVideoId(details.videoId) ||

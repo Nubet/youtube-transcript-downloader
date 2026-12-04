@@ -41,7 +41,7 @@ export type TranscriptLoadResponse = {
 }
 
 const ERROR_CODES: readonly VideoErrorCode[] = [
-  'network', 'timeout', 'page-data', 'unavailable', 'video-changed', 'connection',
+  'network', 'timeout', 'page-data', 'unavailable', 'age-restricted', 'video-changed', 'connection',
   'empty-transcript', 'invalid-transcript', 'track-unavailable', 'cancelled',
   'panel-unavailable', 'panel-incomplete', 'panel-filtered',
 ]

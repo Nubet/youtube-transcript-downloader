@@ -99,7 +99,7 @@ export async function createDownloadQueue(dependencies: QueueDependencies) {
         job.error = code
         if (http === 429) state.cooldownUntil = dependencies.now() + 60_000
         if (retryable && job.attempts < 2) { job.status = 'pending'; job.retryAt = dependencies.now() + 3_000 }
-        else job.status = ['unavailable', 'track-unavailable'].includes(code) ? 'skipped' : 'failed'
+        else job.status = ['unavailable', 'age-restricted', 'track-unavailable'].includes(code) ? 'skipped' : 'failed'
       })
     }
   }
