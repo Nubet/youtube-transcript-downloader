@@ -124,6 +124,7 @@ export function mountTranscriptButton(dependencies: Dependencies) {
       errorMessage.textContent = error.code === 'age-restricted'
         ? 'YouTube reported an age restriction. Check access to this video.'
         : error.code === 'login-required' ? 'YouTube requires sign-in for this video.'
+        : error.code === 'empty-transcript' ? 'YouTube lists this caption track but returned no caption text. Use the transcript panel on the video page.'
         : error.code === 'panel-unavailable' ? 'The YouTube transcript panel is unavailable.'
         : 'Couldn’t load captions. Retry or use the YouTube transcript.'
       retry.hidden = false

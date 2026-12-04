@@ -11,7 +11,7 @@ const ERROR_MESSAGES = {
   'age-restricted': 'YouTube reported an age restriction. Check access in the YouTube tab.',
   'video-changed': 'Video changed. Refresh to load the current one.',
   connection: 'Couldn’t reach the YouTube tab. Reload the page.',
-  'empty-transcript': 'Direct captions unavailable. Try the YouTube transcript.',
+  'empty-transcript': 'YouTube lists this caption track but returned no caption text. Use the transcript panel on the video page.',
   'invalid-transcript': 'Caption data is incomplete. Retry or change language.',
   'track-unavailable': 'Caption track unavailable. Refresh to update languages.',
   'panel-unavailable': 'Open the transcript in the YouTube tab, then retry.',

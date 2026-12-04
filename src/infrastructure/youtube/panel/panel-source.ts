@@ -40,10 +40,10 @@ export async function loadPanelTranscript(video: VideoContext, signal: AbortSign
     check()
     root = panelRoot()
     if (!root) {
-      const show = /^(?:show transcript|pokaż transkrypcję)$/iu
+      const show = /^(?:show transcript|pokaż transkrypcję|wyświetl transkrypcję)$/iu
       if (!clickPanelButton(show)) {
-        const description = document.querySelector('ytd-watch-metadata #description')
-        if (description instanceof HTMLElement) {
+        const description = document.querySelector('ytd-watch-metadata #description #expand')
+        if (description instanceof HTMLElement && visible(description)) {
           description.click()
           expanded = true
           await pause()
