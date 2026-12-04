@@ -22,9 +22,14 @@ export default function ExportControls({inspection, selection, settings, setting
   return (
     <section className="export-controls" aria-label="Export transcript" aria-busy={busy}>
       <div className="settings-group">
-        <LanguageField tracks={inspection.tracks} selection={selection} />
+        {inspection.tracks.length > 0 && <LanguageField tracks={inspection.tracks} selection={selection} />}
         <FormatOptions settings={settings} disabled={optionsDisabled} />
       </div>
+      {inspection.tracks.length === 0 && selection.status === 'none' && (
+        <button type="button" className="text-button" onClick={() => void popupStore.selectLanguage(null)}>
+          Use YouTube transcript
+        </button>
+      )}
       <TranscriptStatus selection={selection} />
       {file?.timing === 'estimated' && <p className="status-message">YouTube panel · language unspecified · estimated timing.</p>}
       <div className="export-actions">

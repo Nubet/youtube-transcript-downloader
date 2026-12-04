@@ -23,7 +23,7 @@ export default function PopupApp() {
         {state.status === 'playlist' && <PlaylistDownload key={state.playlist.id} playlistId={state.playlist.id}
           disabled={preferences.status !== 'ready'} onStarted={() => setView('queue')} />}
 
-        {state.status === 'ready' && state.inspection.tracks.length > 0 && (
+        {state.status === 'ready' && (
           <ExportControls inspection={state.inspection} selection={state.selection}
             settings={preferences.settings} settingsLoading={preferences.status === 'loading' || preferences.status === 'saving'} />
         )}
