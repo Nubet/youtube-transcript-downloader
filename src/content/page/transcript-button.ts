@@ -30,6 +30,7 @@ export function mountTranscriptButton(dependencies: Dependencies) {
   const preferences = createSettingsStore(browserSettings)
   const host = document.createElement('div')
   host.setAttribute('data-youtube-transcript-button', '')
+  host.style.marginInlineStart = '8px'
   const shadow = host.attachShadow({mode: 'open'})
   shadow.innerHTML = `<style>${PAGE_STYLES}</style>
     <div class="split-button" role="group" aria-label="Transcript download">
